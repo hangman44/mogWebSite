@@ -374,7 +374,7 @@ export default function Admin({ onBackToHome }) {
               type="text" 
               className="form-control" 
               required 
-              value={currentPost.title} 
+              value={currentPost.title || ''} 
               onChange={handleTitleChange} 
               placeholder="Yazının başlığı"
             />
@@ -387,7 +387,7 @@ export default function Admin({ onBackToHome }) {
                 type="text" 
                 className="form-control" 
                 required 
-                value={currentPost.slug} 
+                value={currentPost.slug || ''} 
                 onChange={(e) => setCurrentPost(prev => ({ ...prev, slug: slugify(e.target.value) }))} 
                 placeholder="ornek-yazi-url"
               />
@@ -410,7 +410,7 @@ export default function Admin({ onBackToHome }) {
               <input 
                 type="text" 
                 className="form-control" 
-                value={currentPost.image} 
+                value={currentPost.image || ''} 
                 onChange={(e) => setCurrentPost(prev => ({ ...prev, image: e.target.value }))} 
                 placeholder="https://gorsel-linki.com/resim.jpg veya dosya yükleyin"
                 style={{ flexGrow: 1 }}
@@ -439,7 +439,7 @@ export default function Admin({ onBackToHome }) {
             <textarea 
               className="form-control" 
               rows="3" 
-              value={currentPost.description} 
+              value={currentPost.description || ''} 
               onChange={(e) => setCurrentPost(prev => ({ ...prev, description: e.target.value }))} 
               placeholder="Blog listesinde görünecek kısa açıklama metni"
             ></textarea>
@@ -451,7 +451,7 @@ export default function Admin({ onBackToHome }) {
               className="form-control" 
               rows="12" 
               required
-              value={currentPost.body} 
+              value={currentPost.body || ''} 
               onChange={(e) => setCurrentPost(prev => ({ ...prev, body: e.target.value }))} 
               placeholder="### Alt Başlık&#10;Yazı paragrafları buraya gelecek.&#10;&#10;- Liste öğesi 1&#10;- Liste öğesi 2&#10;&#10;Kalın yazmak için **kalın yazı** şeklinde kullanabilirsiniz."
               style={{ fontFamily: 'monospace', fontSize: '0.92rem', lineHeight: '1.5' }}
