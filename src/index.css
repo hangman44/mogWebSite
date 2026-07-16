@@ -439,7 +439,7 @@ a {
 }
 
 .accordion-item.expanded .accordion-content {
-  max-height: 1200px;
+  max-height: 3000px;
   opacity: 1;
   border-top-width: 1px;
 }
@@ -634,7 +634,7 @@ a {
 }
 
 .sub-accordion-item.active .sub-accordion-content {
-  max-height: 220px;
+  max-height: 500px;
   opacity: 1;
 }
 
