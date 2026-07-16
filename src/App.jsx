@@ -1,11 +1,35 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import Blog from './pages/Blog';
+import BlogPostDetail from './pages/BlogPostDetail';
 import FloatingSupport from './components/FloatingSupport';
 import profileImg from './assets/profile.png';
 
 export default function App() {
+  const [currentView, setCurrentView] = useState({ type: 'home', slug: null });
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith('#/blog/')) {
+        const slug = hash.substring(7);
+        setCurrentView({ type: 'blog-detail', slug });
+      } else if (hash === '#/blog') {
+        setCurrentView({ type: 'blog', slug: null });
+      } else {
+        setCurrentView({ type: 'home', slug: null });
+      }
+    };
+
+    // Run once on load
+    handleHashChange();
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
   const handleWhatsAppRedirectGeneral = () => {
     const msg = "Merhaba Uzm. Psikolog Ayşegül Güleryüz, seanslar ve ön görüşme süreci hakkında bilgi almak istiyorum.";
     window.open(`https://wa.me/905386629939?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
@@ -95,14 +119,30 @@ export default function App() {
         </aside>
 
         {/* Right Scrollable Panel */}
-        <Home 
-          onOpenAppointment={handleScrollToContact}
-          onOpenAppointmentWithService={(serviceName) => {
-            // Since appointments are disabled, clicking a service booking action will directly redirect to WhatsApp with a prefilled message.
-            const msg = `Merhaba Uzm. Psikolog Ayşegül Güleryüz,\n\n"${serviceName}" hizmetiniz hakkında seans detayları ve süreç hakkında görüşmek istiyorum.`;
-            window.open(`https://wa.me/905386629939?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-          }}
-        />
+        {currentView.type === 'home' && (
+          <Home 
+            onOpenAppointment={handleScrollToContact}
+            onOpenAppointmentWithService={(serviceName) => {
+              // Since appointments are disabled, clicking a service booking action will directly redirect to WhatsApp with a prefilled message.
+              const msg = `Merhaba Uzm. Psikolog Ayşegül Güleryüz,\n\n"${serviceName}" hizmetiniz hakkında seans detayları ve süreç hakkında görüşmek istiyorum.`;
+              window.open(`https://wa.me/905386629939?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            }}
+          />
+        )}
+
+        {currentView.type === 'blog' && (
+          <Blog 
+            onSelectPost={(slug) => { window.location.hash = `#/blog/${slug}`; }}
+            onBackToHome={() => { window.location.hash = ''; }}
+          />
+        )}
+
+        {currentView.type === 'blog-detail' && (
+          <BlogPostDetail 
+            postSlug={currentView.slug}
+            onBackToList={() => { window.location.hash = '#/blog'; }}
+          />
+        )}
       </div>
 
       {/* Footer Details */}

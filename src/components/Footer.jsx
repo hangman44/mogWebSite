@@ -3,9 +3,28 @@ import logoImg from '../assets/logo.png';
 
 export default function Footer({ setCurrentPage, onOpenAppointment }) {
   const handleNav = (page, sectionId = null) => {
-    setCurrentPage(page);
-    if (sectionId) {
-      setTimeout(() => {
+    if (window.location.hash && window.location.hash !== '') {
+      window.location.hash = '';
+      if (sectionId) {
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            const offset = 80;
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = el.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }, 150);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } else {
+      if (sectionId) {
         const el = document.getElementById(sectionId);
         if (el) {
           const offset = 80;
@@ -13,15 +32,14 @@ export default function Footer({ setCurrentPage, onOpenAppointment }) {
           const elementRect = el.getBoundingClientRect().top;
           const elementPosition = elementRect - bodyRect;
           const offsetPosition = elementPosition - offset;
-
           window.scrollTo({
             top: offsetPosition,
             behavior: 'smooth'
           });
         }
-      }, 100);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
@@ -48,6 +66,7 @@ export default function Footer({ setCurrentPage, onOpenAppointment }) {
             <a href="#home" onClick={(e) => { e.preventDefault(); handleNav('home'); }}>Anasayfa</a>
             <a href="#hizmetler" onClick={(e) => { e.preventDefault(); handleNav('home', 'hizmetler'); }}>Hizmet Alanları</a>
             <a href="#hakkimda" onClick={(e) => { e.preventDefault(); handleNav('home', 'hakkimda'); }}>Özgeçmiş</a>
+            <a href="#/blog">Blog</a>
             <a href="#randevu" onClick={(e) => { e.preventDefault(); onOpenAppointment(); }} className="accent-link">Hızlı Randevu</a>
           </nav>
         </div>

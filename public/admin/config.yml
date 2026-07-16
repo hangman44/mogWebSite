@@ -1,0 +1,31 @@
+# Decap CMS Configuration
+backend:
+  name: github
+  repo: hangman44/mogWebSite
+  branch: main
+  # base_url parameter will handle the GitHub OAuth app redirections
+  base_url: https://decap-cms-oauth-gate.vercel.app
+  auth_endpoint: api/auth
+
+# Enable local backend when running locally via npm run dev
+local_backend: true
+
+# Media / Uploaded Images Config
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "blog"
+    label: "Blog Yazıları"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Başlık", name: "title", widget: "string" }
+      - { label: "Düz Bağlantı (Slug)", name: "slug", widget: "string" }
+      - { label: "Tarih", name: "date", widget: "datetime" }
+      - { label: "Kapak Görseli", name: "image", widget: "image", required: false }
+      - { label: "Kısa Özet", name: "description", widget: "text" }
+      - { label: "İçerik (Markdown)", name: "body", widget: "markdown" }
