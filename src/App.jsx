@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Blog from './pages/Blog';
 import BlogPostDetail from './pages/BlogPostDetail';
+import Admin from './pages/Admin';
 import FloatingSupport from './components/FloatingSupport';
 import profileImg from './assets/profile.png';
 
@@ -18,6 +19,8 @@ export default function App() {
         setCurrentView({ type: 'blog-detail', slug });
       } else if (hash === '#/blog') {
         setCurrentView({ type: 'blog', slug: null });
+      } else if (hash === '#/admin') {
+        setCurrentView({ type: 'admin', slug: null });
       } else {
         setCurrentView({ type: 'home', slug: null });
       }
@@ -50,6 +53,24 @@ export default function App() {
       });
     }
   };
+
+  if (currentView.type === 'admin') {
+    return (
+      <div className="app-shell">
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 20px', width: '100%' }}>
+          <Admin onBackToHome={() => { window.location.hash = ''; }} />
+        </div>
+        <style>{`
+          .app-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg);
+          }
+        `}</style>
+      </div>
+    );
+  }
 
   return (
     <div className="app-shell">
