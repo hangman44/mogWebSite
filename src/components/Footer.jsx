@@ -60,8 +60,11 @@ export default function Footer({ setCurrentPage, onOpenAppointment }) {
           <p className="footer-contact-item">
             <strong>Telefon / WhatsApp:</strong> <a href="https://wa.me/905386629939" target="_blank" rel="noopener noreferrer">+90 538 662 99 39</a>
           </p>
-          <p className="footer-contact-item">
-            <strong>Konum:</strong> Mimar Sinan, Üsküdar / İstanbul
+          <p className="footer-contact-item" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+            <span><strong>Konum:</strong> İstanbul / Üsküdar — Kocaeli / Gebze</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--muted-light)', fontStyle: 'italic' }}>
+              (Detaylı konum bilgisi iletişime geçildiğinde iletilecektir)
+            </span>
           </p>
           
           <div className="footer-socials">

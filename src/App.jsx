@@ -79,11 +79,17 @@ export default function App() {
               </svg>
               <span>bilgi@aysegulguleryuz.com.tr</span>
             </div>
-            <div className="contact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <div className="contact-item" style={{ alignItems: 'flex-start' }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ marginTop: '2px', flexShrink: 0 }}>
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
               </svg>
-              <span>Mimar Sinan, Üsküdar / İst.</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                <span style={{ fontWeight: '500' }}>İstanbul / Üsküdar</span>
+                <span style={{ fontWeight: '500' }}>Kocaeli / Gebze</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--muted-light)', fontStyle: 'italic', marginTop: '2px' }}>
+                  (Detaylı konum iletişime geçildiğinde paylaşılacaktır)
+                </span>
+              </div>
             </div>
           </div>
         </aside>

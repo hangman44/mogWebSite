@@ -6,6 +6,11 @@ export default function ContactSection() {
     window.open(`https://wa.me/905386629939?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
+  const handleWhatsAppLocationRedirect = () => {
+    const msg = "Merhaba Uzm. Psikolog Ayşegül Güleryüz, seanslar için çalışma ofislerinizin (Üsküdar / Gebze) konum bilgilerini rica edebilir miyim?";
+    window.open(`https://wa.me/905386629939?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <section id="iletisim" className="contact-section">
       {/* Improved Premium Header */}
@@ -68,12 +73,16 @@ export default function ContactSection() {
           </svg>
         </div>
         <div className="office-text-box">
-          <h4>Çalışma Ofisi</h4>
-          <p>Mimar Sinan, Üsküdar / İstanbul</p>
+          <h4>Çalışma Ofisleri</h4>
+          <p style={{ margin: 0, fontWeight: '500' }}>İstanbul / Üsküdar</p>
+          <p style={{ margin: 0, fontWeight: '500' }}>Kocaeli / Gebze</p>
+          <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem', color: 'var(--muted)', fontStyle: 'italic' }}>
+            (Detaylı konum bilgisi iletişime geçildiğinde paylaşılacaktır)
+          </p>
         </div>
-        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="btn btn-secondary map-btn-direct">
-          Yol Tarifi Al (Harita)
-        </a>
+        <button onClick={handleWhatsAppLocationRedirect} className="btn btn-secondary map-btn-direct">
+          Konum Bilgisi Al
+        </button>
       </div>
 
       <style>{`
